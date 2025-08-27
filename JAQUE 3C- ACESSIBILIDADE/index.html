@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Empreendedorismo Culinário - Receitas e Cursos</title>
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #2EC4B6;
+            --accent-color: #FF9F1C;
+            --dark-color: #0A2342;
+            --light-color: #FDFFFC;
+            --success-color: #4CAF50;
+            --warning-color: #FF5722;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
+            opacity: 0.1;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 15px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 40px 0;
+        }
+
+        .introducao {
+            background-color: var(--light-color);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .empreendedorismo {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .empreendedorismo h2 {
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .empreendedorismo-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .vantagens, .cuidados {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .vantagens h3, .cuidados h3 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .vantagens ul, .cuidados ul {
+            text-align: left;
+        }
+
+        .vantagens li, .cuidados li {
+            margin-bottom: 10px;
+        }
+
+        .receitas, .cursos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .recipe, .course {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recipe:hover, .course:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .recipe h3, .course h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+
+        .recipe p, .course p {
+            color: #666;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .recipe-content {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 10;
+            border-radius: 12px;
+        }
+
+        .recipe:hover .recipe-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .recipe:hover h3, .recipe:hover p {
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .close-recipe {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--warning-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .course button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            width: 100%;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .course button:hover {
+            background-color: #26a69a;
+        }
+
+        .price {
+            font-size: 1.4em;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price small {
+            font-size: 0.7em;
+            color: #888;
+            display: block;
+        }
+
+        .feedback {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 15px;
+        }
+
+        .feedback button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: transform 0.2s;
+        }
+
+        .feedback button:hover {
+            transform: scale(1.1);
+        }
+
+        #accessibility-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #accessibility-options {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            width: 220px;
+            z-index: 1001;
+        }
+
+        #accessibility-options h4 {
+            margin-top: 0;
+            color: var(--dark-color);
+        }
+
+        #accessibility-options button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #accessibility-options button:hover {
+            background-color: #26a69a;
+        }
+
+        .payment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .payment-form h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .payment-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .payment-form button {
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .payment-form button:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        @media (max-width: 768px) {
+            .recipe, .course {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .empreendedorismo-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bem-vindo ao Mundo da Culinária!</h1>
+        <p>Descubra receitas incríveis e transforme sua paixão por comida em um negócio de sucesso!</p>
+    </header>
+
+    <div class="container">
+        <!-- Seção de Introdução -->
+        <section class="introducao">
+            <h2>Sobre Mim</h2>
+            <p>Adoro explorar novos sabores e criar pratos deliciosos, especialmente carnes e salgados! A culinária é minha paixão, e acredito que a comida tem o poder de unir as pessoas e criar memórias inesquecíveis. Mais do que isso, acredito que o empreendedorismo culinário pode transformar vidas!</p>
+        </section>
+
+        <!-- Seção sobre Empreendedorismo -->
+        <section class="empreendedorismo">
+            <h2>Empreendedorismo Culinário</h2>
+            <div class="empreendedorismo-content">
+                <div class="vantagens">
+                    <h3>Vantagens de Ser um Empreendedor</h3>
+                    <ul>
+                        <li>Liberdade para criar e inovar</li>
+                        <li>Possibilidade de maior retorno financeiro</li>
+                        <li>Flexibilidade de horários</li>
+                        <li>Satisfação pessoal em ver seu negócio crescer</li>
+                        <li>Oportunidade de fazer o que ama</li>
+                        <li>Independência profissional</li>
+                    </ul>
+                </div>
+                <div class="cuidados">
+                    <h3>Cuidados ao Empreender</h3>
+                    <ul>
+                        <li>Planeje bem seu negócio antes de iniciar</li>
+                        <li>Tenha uma reserva financeira para imprevistos</li>
+                        <li>Conheça bem seu público-alvo</li>
+                        <li>Atente-se às questões legais e sanitárias</li>
+                        <li>Mantenha o equilíbrio entre qualidade e custos</li>
+                        <li>Esteja preparado para enfrentar desafios</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Receitas -->
+        <h2>Nossas Receitas</h2>
+        <section class="receitas">
+            <div class="recipe">
+                <h3>Feijoada Completa</h3>
+                <p>Receita tradicional de feijoada com carnes selecionadas e temperos especiais.</p>
+                <div class="recipe-content">
+                    <button class="close-recipe">X</button>
+                    <h3>Feijoada Completa</h3>
+                    <h4>Ingredientes:</h4>
+                    <ul>
+                        <li>1 kg de feijão preto</li>
+                        <li>500g de carne seca</li>
+                        <li>500g de linguiça calabresa</li>
+                        <li>300g de costelinha defumada</li>
+                        <li>2 cebolas picadas</li>
+                        <li>6 dentes de alho</li>
+                        <li>3 folhas de louro</li>
+                        <li>Sal a gosto</li>
+                    </ul>
+                    <h4>Modo de Preparo:</h4>
+                    <ol>
+                        <li>Deixe o feijão de molho por 12 horas</li>
+                        <li>Cozinhe as carnes separadamente</li>
+                        <li>Refogue a cebola e o alho</li>
+                        <li>Adicione o feijão escorrido e as carnes</li>
+                        <li>Cozinhe por aproximadamente 2 horas</li>
+                        <li>Ajuste o sal e sirva com couve e laranja</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="recipe">
+                <h3>Coxinha de Frango</h3>
+                <p>Coxinha crocante por fora, recheada com frango desfiado e tempero delicioso.</p>
+                <div class="recipe-content">
+                    <button class="close-recipe">X</button>
+                    <h3>Coxinha de Frango</h3>
+                    <h4>Ingredientes:</h4>
+                    <ul>
+                        <li>4 xícaras de farinha de trigo</li>
+                        <li>4 xícaras de leite</li>
+                        <li>1 caldo de galinha</li>
+                        <li>1 peito de frango desfiado</li>
+                        <li>1 cebola média picada</li>
+                        <li>2 dentes de alho</li>
+                        <li>Salsinha e cebolinha a gosto</li>
+                        <li>Farinha de rosca para empanar</li>
+                    </ul>
+                    <h4>Modo de Preparo:</h4>
+                    <ol>
+                        <li>Refogue o frango com cebola, alho e temperos</li>
+                        <li>Ferva o leite com o caldo de galinha</li>
+                        <li>Adicione a farinha de trigo, mexendo até soltar do fundo</li>
+                        <li>Deixe esfriar e modele as coxinhas</li>
+                        <li>Passe na farinha de rosca e frite em óleo quente</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="recipe">
+                <h3>Picanha na Chapa</h3>
+                <p>Picanha suculenta, temperada com sal grosso e grelhada na chapa.</p>
+                <div class="recipe-content">
+                    <button class="close-recipe">X</button>
+                    <h3>Picanha na Chapa</h3>
+                    <h4>Ingredientes:</h4>
+                    <ul>
+                        <li>1 peça de picanha (aproximadamente 1,5kg)</li>
+                        <li>Sal grosso a gosto</li>
+                        <li>Alho picado (opcional)</li>
+                    </ul>
+                    <h4>Modo de Preparo:</h4>
+                    <ol>
+                        <li>Tempere a picanha com sal grosso (e alho, se desejar)</li>
+                        <li>Deixe descansar por 30 minutos</li>
+                        <li>Aqueça a chapa ou grelha</li>
+                        <li>Grelhe a picanha com a gordura para baixo primeiro</li>
+                        <li>Vire e grelhe do outro lado</li>
+                        <li>Deixe descansar por 5 minutos antes de fatiar</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Cursos Culinários -->
+        <h2>Nossos Cursos</h2>
+        <section class="cursos">
+            <div class="course">
+                <h3>Curso de Churrasco Profissional</h3>
+                <p>Aprenda a fazer o churrasco perfeito, com cortes especiais e técnicas de preparo. Ideal para quem quer iniciar um negócio ou impressionar em eventos.</p>
+                <div class="price">R$ 199,00 <small>à vista ou até 12x no cartão</small></div>
+                <button onclick="buyCourse('Churrasco Profissional')">Comprar Curso</button>
+            </div>
+            <div class="course">
+                <h3>Curso de Salgados</h3>
+                <p>Domine a arte de fazer salgados, com receitas incríveis para qualquer ocasião. Aprenda técnicas profissionais para produzir em escala.</p>
+                <div class="price">R$ 149,00 <small>à vista ou até 10x no cartão</small></div>
+                <button onclick="buyCourse('Curso de Salgados')">Comprar Curso</button>
+            </div>
+        </section>
+
+        <!-- Feedback -->
+        <section class="feedback">
+            <button onclick="giveFeedback('like')">👍</button>
+            <button onclick="giveFeedback('dislike')">👎</button>
+        </section>
+    </div>
+
+    <!-- Opções de Acessibilidade -->
+    <div id="accessibility-options">
+        <h4>Opções de Acessibilidade</h4>
+        <button onclick="toggleContrast()">Alternar Contraste</button>
+        <button onclick="changeFontSize('increase')">Aumentar Fonte</button>
+        <button onclick="changeFontSize('decrease')">Diminuir Fonte</button>
+    </div>
+
+    <button id="accessibility-btn" onclick="toggleAccessibilityOptions()">Acessibilidade</button>
+
+    <!-- Formulário de Pagamento -->
+    <section id="payment-section" style="display: none; padding: 40px 20px;">
+        <div class="container">
+            <div class="payment-form">
+                <h2>Pagamento</h2>
+                <form>
+                    <input type="text" placeholder="Número do Cartão" id="card-number" required>
+                    <input type="text" placeholder="Nome no Cartão" id="card-name" required>
+                    <input type="month" placeholder="Data de Validade" id="card-expiry" required>
+                    <input type="text" placeholder="Código de Segurança" id="card-cvc" required>
+                    <button type="submit">Finalizar Compra</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Mundo da Culinária - Todos os direitos reservados</p>
+            <p>Transformando paixão em negócio</p>
+        </div>
+    </footer>
+
+    <script>
+        function showRecipe(recipeName) {
+            alert(`Exibindo a receita para: ${recipeName}`);
+        }
+
+        function buyCourse(courseName) {
+            alert(`Você selecionou o curso: ${courseName}`);
+            document.getElementById('payment-section').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function giveFeedback(feedback) {
+            alert(`Obrigado pelo seu feedback! Você ${feedback === 'like' ? 'curtiu' : 'não curtiu'} nosso conteúdo.`);
+        }
+
+        let highContrast = false;
+        let fontSize = 16;
+
+        function toggleAccessibilityOptions() {
+            const options = document.getElementById('accessibility-options');
+            options.style.display = options.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleContrast() {
+            highContrast = !highContrast;
+            document.body.style.backgroundColor = highContrast ? '#000' : '#f8f9fa';
+            document.body.style.color = highContrast ? '#fff' : '#333';
+            
+            const elements = document.querySelectorAll('.recipe, .course, .payment-form');
+            elements.forEach(el => {
+                el.style.backgroundColor = highContrast ? '#222' : '#fff';
+                el.style.color = highContrast ? '#fff' : 'inherit';
+            });
+        }
+
+        function changeFontSize(action) {
+            fontSize = action === 'increase' ? fontSize + 2 : fontSize - 2;
+            document.body.style.fontSize = `${fontSize}px`;
+        }
+
+        // Fechar receita ao clicar no botão X
+        document.querySelectorAll('.close-recipe').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.parentElement.style.display = 'none';
+            });
+        });
+
+        // Mostrar novamente o título e descrição quando o mouse sair
+        document.querySelectorAll('.recipe').forEach(recipe => {
+            recipe.addEventListener('mouseleave', function() {
+                this.querySelector('.recipe-content').style.display = 'none';
+                this.querySelector('h3').style.opacity = '1';
+                this.querySelector('p').style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>

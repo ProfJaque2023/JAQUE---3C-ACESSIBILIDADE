@@ -1,0 +1,71 @@
+/* Botão de Acessibilidade Discreto */
+#accessibility-btn {
+    position: fixed;
+    bottom: 15px;   /* canto inferior, menos invasivo */
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px; /* menor */
+    opacity: 0.7;    /* mais discreto */
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+#accessibility-btn:hover {
+    opacity: 1;
+    background-color: #ff5722; /* só destaca no hover */
+    transform: scale(1.05);
+}
+
+/* Caixa de Opções Discreta */
+#accessibility-options {
+    display: none;
+    position: fixed;
+    bottom: 60px;
+    right: 15px;
+    background-color: #fff;
+    padding: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    width: 180px;
+    font-size: 0.9em;
+    animation: fadeIn 0.3s ease;
+    z-index: 1001;
+}
+
+#accessibility-options h4 {
+    margin: 0 0 10px;
+    font-size: 1em;
+    text-align: center;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+}
+
+#accessibility-options button {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    background: #f4f4f9;
+    color: #333;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#accessibility-options button:hover {
+    background: #ff5722;
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
